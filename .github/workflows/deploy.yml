@@ -1,0 +1,62 @@
+name: 构建并发布博客
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.160.1
+  HUGO_SHA256: 133adf4932c1b626b6fe6aa28d56791555abe3ceff167e03be534e8324c9ed39
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 安装 Hugo
+        run: |
+          curl -fsSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  hugo.tar.gz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/hugo"
+          tar -xzf hugo.tar.gz -C "$RUNNER_TEMP/hugo"
+          rm hugo.tar.gz
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: 构建
+        run: hugo --minify
+
+      - name: 检查没有混入本地预览网址
+        run: |
+          if grep -rl --include='*.html' --include='*.xml' 'localhost:1313' public; then
+            echo "::error::构建结果里有 localhost 网址，请检查 hugo.toml 的 baseURL 和文章里的链接"
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

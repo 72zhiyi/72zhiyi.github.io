@@ -1,0 +1,45 @@
+{{- /* 照片放在 content/gallery/photos/，文件名「日期-说明」会显示成图注，按文件名倒序排列 */ -}}
+{{- define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+  {{- with .Content }}
+  <div class="post-content md-content">{{ . }}</div>
+  {{- end }}
+  {{- $photos := sort (.Resources.Match "photos/*") "Name" "desc" }}
+  <div class="photo-grid">
+    {{- range $photos }}
+    {{- if ne .ResourceType "image" }}
+    {{- errorf "照片墙不支持这个文件：%s（请用 scripts/add_photos.py 转换）" .Name }}
+    {{- end }}
+    {{- $name := path.BaseName .Name }}
+    {{- $date := "" }}
+    {{- $caption := $name }}
+    {{- with findRESubmatch `^(\d{4}-\d{2}-\d{2})(?:-(.*?))?(?: \(\d+\))?$` $name }}
+    {{- $date = index . 0 1 }}
+    {{- $caption = index . 0 2 }}
+    {{- end }}
+    {{- $img := .Filter images.AutoOrient }}
+    {{- $thumb := $img.Fill "480x480 jpg q80" }}
+    {{- $large := $img }}
+    {{- if or (gt $img.Width 1600) (gt $img.Height 1600) }}{{ $large = $img.Fit "1600x1600 jpg q85" }}{{ end }}
+    {{- $label := trim (printf "%s %s" $date $caption) " " }}
+    <a href="{{ $large.RelPermalink }}" data-caption="{{ $label }}">
+      <img src="{{ $thumb.RelPermalink }}" width="480" height="480" loading="lazy" alt="{{ $caption | default "过来的照片" }}">
+    </a>
+    {{- else }}
+    <p class="empty-note">还没有照片。</p>
+    {{- end }}
+  </div>
+</article>
+<dialog class="photo-viewer" id="photo-viewer" aria-label="查看大图">
+  <img alt="">
+  <p></p>
+  <button type="button" data-act="prev" aria-label="上一张">‹</button>
+  <button type="button" data-act="next" aria-label="下一张">›</button>
+  <button type="button" data-act="close" aria-label="关闭">×</button>
+</dialog>
+{{- $js := resources.Get "js/gallery.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
