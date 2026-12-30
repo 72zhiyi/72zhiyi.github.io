@@ -19,7 +19,7 @@ enableRobotsTXT = true
   # 留言服务（Cloudflare Worker）的地址，例如 "https://twikoo-cloudflare.xxx.workers.dev"
   # 留空时，留言页显示「即将开放」
   [params.twikoo]
-    envId = ""
+    envId = "https://twikoo-cloudflare.72zhiyi.workers.dev"
 
 [[menus.main]]
   name = "About"
