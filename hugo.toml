@@ -1,0 +1,43 @@
+# 换域名时：改 baseURL，并在 GitHub 仓库 Settings → Pages 里填写新域名
+baseURL = "https://72zhiyi.github.io/"
+title = "ZHIYI XIAO"
+locale = "zh-cn"
+theme = "PaperMod"
+timeZone = "Asia/Shanghai"
+hasCJKLanguage = true
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Zhiyi"
+  mainSections = ["posts"]
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+
+  # 留言服务（Cloudflare Worker）的地址，例如 "https://twikoo-cloudflare.xxx.workers.dev"
+  # 留空时，留言页显示「即将开放」
+  [params.twikoo]
+    envId = ""
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 10
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 20
+[[menus.main]]
+  name = "便利贴"
+  pageRef = "/micro"
+  weight = 30
+[[menus.main]]
+  name = "过来书店"
+  pageRef = "/gallery"
+  weight = 40
+[[menus.main]]
+  name = "留言"
+  pageRef = "/guestbook"
+  weight = 50

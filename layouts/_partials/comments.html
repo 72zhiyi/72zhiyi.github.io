@@ -1,0 +1,11 @@
+{{- with site.Params.twikoo.envId }}
+<div id="tcomment"></div>
+{{- /* 前端版本需与 Cloudflare Worker 里的 twikoo-func 版本保持一致 */ -}}
+{{- $js := resources.Get "js/twikoo-1.6.44.min.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+<script>
+  twikoo.init({ envId: {{ . }}, el: "#tcomment", path: {{ $.RelPermalink }}, lang: "zh-CN" });
+</script>
+{{- else }}
+<p class="empty-note">留言功能即将开放。</p>
+{{- end }}

@@ -1,0 +1,27 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- with .Content }}
+<div class="post-content md-content">{{ . }}</div>
+{{- end }}
+{{- $paginator := .Paginate (.RegularPages.ByDate.Reverse) 20 }}
+{{- range $paginator.Pages }}
+<article class="post-entry micro-entry" id="{{ .File.ContentBaseName | anchorize }}">
+  <div class="post-content md-content">{{ .Content }}</div>
+  <footer class="entry-footer">
+    <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02 15:04" }}</time>
+  </footer>
+</article>
+{{- else }}
+<p class="empty-note">还没有便利贴。</p>
+{{- end }}
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="pagination">
+    {{- with $paginator.Prev }}<a class="prev" href="{{ .URL | absURL }}">«&nbsp;{{ i18n "prev_page" }}</a>{{ end }}
+    {{- with $paginator.Next }}<a class="next" href="{{ .URL | absURL }}">{{ i18n "next_page" }}&nbsp;»</a>{{ end }}
+  </nav>
+</footer>
+{{- end }}
+{{- end }}

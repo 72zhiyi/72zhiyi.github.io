@@ -1,0 +1,79 @@
+/* 英文 Times New Roman，中文宋体；后面几个是苹果、安卓等没有宋体时的替代 */
+body {
+    font-family: "Times New Roman", Times, SimSun, "宋体", "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+.empty-note {
+    color: var(--secondary);
+}
+
+.micro-entry .post-content {
+    margin: 0;
+}
+
+.micro-entry .entry-footer {
+    margin-top: 12px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.photo-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+@media (max-width: 480px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+}
+
+.photo-viewer {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    max-width: 94vw;
+    max-height: 94vh;
+    overflow: visible;
+}
+
+.photo-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.photo-viewer img {
+    display: block;
+    max-width: 94vw;
+    max-height: 84vh;
+    margin: auto;
+}
+
+.photo-viewer p {
+    min-height: 1.6em;
+    margin-top: 8px;
+    text-align: center;
+    color: #fff;
+}
+
+.photo-viewer button {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.photo-viewer [data-act="prev"] { left: 12px; top: 50%; }
+.photo-viewer [data-act="next"] { right: 12px; top: 50%; }
+.photo-viewer [data-act="close"] { right: 12px; top: 12px; }
