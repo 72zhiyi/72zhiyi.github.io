@@ -1,6 +1,6 @@
 # 换域名时：改 baseURL，并在 GitHub 仓库 Settings → Pages 里填写新域名
 baseURL = "https://72zhiyi.github.io/"
-title = "ZHIYI XIAO"
+title = "Zee"
 locale = "zh-cn"
 theme = "PaperMod"
 timeZone = "Asia/Shanghai"
