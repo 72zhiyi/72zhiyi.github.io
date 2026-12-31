@@ -95,6 +95,10 @@ body {
 .photo-viewer [data-act="close"] { right: 12px; top: 12px; }
 
 /* The cat sleeps in dark mode and wakes in light mode. */
+.theme-cat {
+    transform: translateX(-4px);
+}
+
 .theme-cat .cat-eyes-closed,
 [data-theme="dark"] .theme-cat .cat-eyes-open {
     display: none;
