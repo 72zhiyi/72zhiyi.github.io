@@ -11,6 +11,7 @@
   <div class="post-content md-content">{{ .Content }}</div>
   <footer class="entry-footer">
     <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02 15:04" }}</time>
+    {{- with .Params.location }}<span> · {{ . }}</span>{{ end }}
   </footer>
 </article>
 {{- else }}
