@@ -25,10 +25,6 @@ enableRobotsTXT = true
   text = "Zee"
 
 [[menus.main]]
-  name = "About"
-  pageRef = "/about"
-  weight = 10
-[[menus.main]]
   name = "Blog"
   pageRef = "/posts"
   weight = 20
