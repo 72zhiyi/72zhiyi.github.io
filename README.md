@@ -15,6 +15,10 @@ hugo server          # 本地预览，打开 http://localhost:1313
 
 `hugo server` 只用来预览。不用提交 `public/` 文件夹，正式版本由 GitHub 生成。
 
+### 更换首页照片
+
+把照片放到 `static/images/`，然后修改 `layouts/index.html` 里的图片路径和 `alt` 描述。首页使用的是占位图，替换前请确认照片不包含不想公开的位置信息。
+
 ### 写文章
 
 ```shell

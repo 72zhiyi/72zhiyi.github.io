@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">首页照片占位图</title>
+  <rect width="1200" height="800" fill="#e9e6e0"/>
+  <circle cx="894" cy="210" r="70" fill="#d5cfc3"/>
+  <path d="M0 635 310 340 510 540 685 370 1200 740v60H0Z" fill="#c6c9c1"/>
+  <path d="M0 735 280 520 480 650 760 450 1200 735v65H0Z" fill="#aeb8af"/>
+</svg>
