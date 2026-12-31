@@ -21,6 +21,9 @@ enableRobotsTXT = true
   [params.twikoo]
     envId = "https://twikoo-cloudflare.72zhiyi.workers.dev"
 
+[params.label]
+  text = "Zee"
+
 [[menus.main]]
   name = "About"
   pageRef = "/about"
